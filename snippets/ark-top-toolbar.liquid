@@ -1,0 +1,50 @@
+{%- liquid
+  assign currency_selector = false
+  assign locale_selector = false
+  assign show_selectors = false
+  assign selector_location = location | default: 'arkTopToolbar'
+
+  if show_currency_selector
+    assign currency_selector = true
+  endif
+
+  if show_locale_selector and shop.enabled_locales.size > 1
+    assign locale_selector = true
+  endif
+
+  if currency_selector or locale_selector
+    assign show_selectors = true
+  endif
+
+  assign has_social = false
+  if show_social != false
+    if settings.social_instagram_link != blank or settings.social_facebook_link != blank or settings.social_youtube_link != blank or settings.social_tiktok_link != blank or settings.social_twitter_link != blank or settings.social_pinterest_link != blank or settings.social_snapchat_link != blank or settings.social_tumblr_link != blank or settings.social_linkedin_link != blank or settings.social_vimeo_link != blank
+      assign has_social = true
+    endif
+  endif
+-%}
+
+{%- if has_social or show_selectors -%}
+  <div class="toolbar ark-shopify-topbar ark-shopify-topbar--{{ selector_location | handle }} small--hide" data-ark-top-toolbar>
+    <div class="page-width">
+      <div class="toolbar__content">
+        {%- if has_social -%}
+          <div class="toolbar__item">
+            {% render 'social-icons', additional_classes: 'inline-list toolbar__social' %}
+          </div>
+        {%- endif -%}
+
+        {%- if show_selectors -%}
+          <div class="toolbar__item">
+            {%- render 'multi-selectors',
+              locale_selector: locale_selector,
+              currency_selector: currency_selector,
+              show_currency_flags: false,
+              location: selector_location
+            -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}

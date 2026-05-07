@@ -1,0 +1,1741 @@
+/* ARK Fishing Homepage - Exact Design Match */
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.ark-homepage {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-red: #c41e3a;
+  --header-burgundy: #3f1016;
+  --header-burgundy-mid: #4e141c;
+  --color-dark: #1a1a1a;
+  --color-gray: #666666;
+  --color-light-gray: #f5f5f5;
+  --color-border: #e0e0e0;
+  --page-pad: 40px;
+  --font-heading: 'Oswald', sans-serif;
+  --font-body: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-black);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.ark-homepage .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .ark-homepage .container {
+    padding: 0 20px;
+  }
+
+  .ark-homepage .main-header {
+    top: 0;
+  }
+}
+
+.ark-homepage img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ark-homepage a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Hero with Navigation：顶栏叠在图上，主文案与效果图一致置左下 */
+.ark-homepage .hero-with-nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  height: 85vh;
+  max-height: 800px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.ark-homepage .main-header {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  flex-shrink: 0;
+  width: 100%;
+  padding: 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.ark-homepage .ark-shopify-topbar {
+  display: block;
+  left: 0;
+  min-height: 40px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 120;
+  background: #52050f;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.ark-homepage .ark-shopify-topbar .page-width {
+  max-width: none;
+  padding-left: 64px;
+  padding-right: 96px;
+}
+
+.ark-homepage .ark-shopify-topbar .toolbar__content {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+  width: 100%;
+}
+
+.ark-homepage .ark-shopify-topbar .toolbar__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ark-homepage .ark-shopify-topbar .toolbar__social .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ark-homepage .ark-shopify-topbar .faux-select {
+  min-height: 40px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 10px;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.ark-homepage .ark-shopify-topbar .faux-select .icon {
+  flex: 0 0 auto;
+  position: static;
+  right: auto;
+  top: auto;
+  transform: none;
+}
+
+.ark-homepage .ark-shopify-topbar .disclosure-list {
+  min-width: 240px;
+  padding: 10px 0;
+}
+
+.ark-homepage .ark-shopify-topbar .disclosure-list__item {
+  padding: 7px 18px;
+}
+
+@media (max-width: 768px) {
+  .ark-homepage .main-header {
+    top: 0;
+  }
+}
+
+.ark-homepage .hero-full-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.ark-homepage .hero-full-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.ark-homepage .hero-body {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ark-homepage .hero-nav-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.ark-homepage .hero-nav-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.ark-homepage .header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px 20px;
+  min-height: 48px;
+}
+
+.ark-homepage .logo {
+  grid-column: 1;
+  justify-self: start;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ark-homepage .logo-link {
+  text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  width: clamp(180px, 18vw, 258px);
+  height: auto;
+  overflow: visible;
+  transform: translateX(-32px);
+  line-height: 1;
+  font-size: 28px;
+}
+
+.ark-homepage .logo-img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  display: block;
+}
+
+.ark-homepage .logo-img--asset {
+  flex: 0 0 auto;
+}
+
+.ark-homepage .logo-ark-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.ark-homepage .logo-ark-team {
+  font-family: var(--font-heading);
+  font-size: 0.46em;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--color-white);
+}
+
+.ark-homepage .logo-ark-red {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #e8a4af;
+  font-size: 1em;
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.ark-homepage .main-nav {
+  grid-column: 2;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-width: 0;
+  gap: clamp(8px, 1.4vw, 16px);
+  flex-wrap: nowrap;
+}
+
+.ark-homepage .main-nav--ark-menu {
+  position: static;
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.ark-homepage .ark-nav-item {
+  position: relative;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.ark-homepage .ark-nav-item--mega {
+  position: static;
+}
+
+.ark-homepage .ark-nav-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-white);
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.ark-homepage .ark-nav-link::-webkit-details-marker {
+  display: none;
+}
+
+.ark-homepage .ark-nav-link:hover {
+  opacity: 0.72;
+}
+
+.ark-homepage .ark-nav-chevron {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.ark-homepage .ark-nav-item[open] .ark-nav-chevron {
+  transform: translateY(1px) rotate(225deg);
+}
+
+.ark-homepage .ark-nav-dropdown {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  z-index: 120;
+}
+
+.ark-homepage .ark-nav-dropdown a {
+  color: #000000;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.22;
+  text-transform: none;
+  padding: 0;
+  white-space: normal;
+}
+
+.ark-homepage .ark-nav-dropdown a:hover {
+  color: var(--color-red);
+  opacity: 1;
+}
+
+.ark-homepage .ark-nav-dropdown--mega {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  padding: clamp(22px, 2.6vw, 32px) clamp(40px, 9vw, 180px) clamp(24px, 3vw, 36px);
+}
+
+.ark-homepage .ark-nav-mega-grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.85fr) minmax(220px, 1.1fr) minmax(180px, 0.85fr) minmax(220px, 1.05fr) minmax(190px, 0.9fr);
+  gap: clamp(28px, 4vw, 76px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.ark-homepage .ark-nav-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ark-homepage .ark-nav-column h3 {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  line-height: 1.2;
+  margin: 0 0 4px;
+  color: #000000;
+}
+
+.ark-homepage .ark-nav-dropdown--simple {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  min-width: 230px;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ark-homepage .main-nav > a {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-white);
+  transition: opacity 0.3s;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0;
+}
+
+.ark-homepage .main-nav > a:hover {
+  opacity: 0.7;
+}
+
+.ark-homepage .header-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ark-homepage .search-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 6px 12px 6px 14px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-white);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.ark-homepage .search-pill:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Hero Content：与主图左下角成组对齐（与 .container 左内边线一致） */
+.ark-homepage .hero-content-outer {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 72px;
+  padding-bottom: 0;
+}
+
+.ark-homepage .hero-with-nav .hero-content-wrapper {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 0 clamp(40px, 5.5vh, 72px);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.ark-homepage .hero-with-nav .hero-content-wrapper > * {
+  pointer-events: auto;
+}
+
+.ark-homepage .hero-with-nav .hero-text-content {
+  max-width: 100%;
+  width: 100%;
+  color: var(--color-white);
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.ark-homepage .hero-with-nav .hero-main-title {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2.6vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 8px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.ark-homepage .hero-with-nav .hero-description {
+  font-size: clamp(10px, 0.9vw, 12px);
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 0 0 14px;
+  padding: 0;
+  opacity: 0.95;
+  max-width: min(100%, 38vw);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.ark-homepage .hero-with-nav .cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-white);
+  color: var(--color-black);
+  padding: 12px 28px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  border-radius: 25px;
+}
+
+.ark-homepage .hero-with-nav .cta-button:hover {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.ark-homepage .hero-with-nav .cta-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Section Headers */
+.ark-homepage .section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+  padding: 0;
+}
+
+.ark-homepage .section-main-title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.ark-homepage .view-all-link {
+  font-size: 12px;
+  color: var(--color-gray);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: color 0.3s;
+}
+
+.ark-homepage .view-all-link:hover {
+  color: var(--color-red);
+}
+
+/* NEW ARRIVALS：见独立资源 ark-new-arrivals.css + .ark-new-arrivals */
+
+/* Shop by Category 横滑与卡宽：见独立资源 ark-shop-by-category.css + .ark-shop-by-category */
+
+.ark-homepage .section-title-centered {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.ark-homepage .category-box a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ark-homepage .category-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ark-homepage .category-bg-image img {
+  /* 盖过 .ark-homepage img 的 max-width/height:auto，保证铺满卡片、不成「竖条」 */
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s;
+}
+
+.ark-homepage .category-box:hover .category-bg-image img {
+  transform: scale(1.05);
+}
+
+.ark-homepage .category-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 35%, rgba(0, 0, 0, 0.6) 88%, rgba(0, 0, 0, 0.82) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ark-homepage .category-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 18px;
+  max-height: 55%;
+  min-height: 0;
+  padding: 12px 18px 16px;
+  box-sizing: border-box;
+  color: #fff;
+  text-align: left;
+}
+
+.ark-homepage .category-info-main {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 92%;
+}
+
+.ark-homepage .category-name {
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 1.65vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  margin: 0 0 7px;
+  text-transform: uppercase;
+  color: #fff;
+  width: 100%;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ark-homepage .category-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(10px, 0.88vw, 14px);
+  font-weight: 400;
+  line-height: 1.34;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.ark-homepage .category-btn {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 11px 22px 11px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-heading);
+  font-size: clamp(12px, 0.9vw, 14px);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: #fff;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ark-homepage .category-box a:hover .category-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+/* Champions Banner Full Width */
+.ark-homepage .champions-banner-full {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #0d0d0d;
+  line-height: 0;
+}
+
+.ark-homepage .champions-banner-full img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  vertical-align: top;
+}
+
+/* Promotion Section */
+.ark-homepage .promotion-section {
+  padding: 70px clamp(20px, 4vw, 52px);
+  background: var(--color-light-gray);
+  overflow: hidden;
+}
+
+.ark-homepage .promotion-section > .container {
+  max-width: min(100%, calc(52rem * 1.5));
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+.ark-homepage .promotion-section .section-header-row {
+  margin-bottom: 30px;
+}
+
+.ark-homepage .promotion-section .section-main-title {
+  font-size: 30px;
+}
+
+@media (max-width: 768px) {
+  .ark-homepage .promotion-section {
+    padding-inline: clamp(16px, 5vw, 28px);
+  }
+}
+
+.ark-homepage .promo-marquee-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  padding-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.ark-homepage .promo-marquee {
+  display: flex;
+  gap: 25px;
+  width: max-content;
+  min-width: 100%;
+  padding: 0;
+}
+
+.ark-homepage .promo-marquee-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.ark-homepage .promo-item {
+  background: var(--color-white);
+  padding: 25px;
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+  flex-shrink: 0;
+  width: 420px;
+  scroll-snap-align: start;
+}
+
+.ark-homepage .promo-item a {
+  display: block;
+}
+
+.ark-homepage .promo-item:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.ark-homepage .promo-image-wrap {
+  aspect-ratio: 1;
+  background: var(--color-white);
+  margin-bottom: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ark-homepage .promo-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s;
+}
+
+.ark-homepage .promo-item:hover .promo-image-wrap img {
+  transform: none;
+}
+
+.ark-homepage .promo-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ark-homepage .star-rating {
+  color: #ffb800;
+  font-size: 13px;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.ark-homepage .promo-price {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ark-homepage .old-price {
+  font-size: 13px;
+  color: var(--color-gray);
+  text-decoration: line-through;
+  margin-right: 8px;
+  font-weight: 400;
+}
+
+/* ========== Champion Angler Collection ========== */
+
+/* 外层容器 — 略增高整块背景区 */
+.ark-homepage .champion-angler-new {
+  position: relative;
+  width: 100%;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+.ark-homepage .champion-angler-wrapper {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 背景层（单图全宽 或 左右双栏） */
+.ark-homepage .champion-angler-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ark-homepage .champion-angler-bg-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 100%;
+}
+
+.ark-homepage .champion-angler-bg-panel {
+  min-width: 0;
+  min-height: 0;
+}
+
+.ark-homepage .champion-angler-bg-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* 右侧栏略强调奖杯/人像时可微调构图 */
+.ark-homepage .champion-angler-bg-panel--left img {
+  object-position: center center;
+}
+
+.ark-homepage .champion-angler-bg-panel--right img {
+  object-position: center center;
+}
+
+.ark-homepage .champion-angler-bg-full {
+  width: 100%;
+  height: 100%;
+}
+
+.ark-homepage .champion-angler-bg-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.ark-homepage .champion-angler-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.22) 35%,
+    rgba(0, 0, 0, 0.38) 65%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+}
+
+/* 内容层：主体在底部一栏（左文案 / 中卡片 / 右 extra-6） */
+.ark-homepage .champion-angler-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(16px, 4vw, 40px) 0 clamp(8px, 1.5vw, 14px);
+}
+
+/* 文案 + extra-6 — 马赛克行内共用（不再单独 champion-angler-header） */
+.ark-homepage .champion-angler-mosaic-text .champion-signature {
+  max-width: 200px;
+  width: auto;
+  height: auto;
+  margin-bottom: clamp(12px, 2vw, 18px);
+  filter: brightness(1.1) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+.ark-homepage .champion-angler-mosaic-text .champion-title {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 3.6vw, 46px);
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.06em;
+  line-height: 1.18;
+  margin: 0;
+  max-width: 22ch;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.ark-homepage .champion-angler-bottom {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* 左约 33%｜卡片｜右侧 extra-6；与同列卡片照片顶部对齐（列 2–3 align-self: start） */
+.ark-homepage .champion-angler-mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 33%) minmax(0, 1fr) minmax(180px, 34%);
+  align-items: stretch;
+  gap: clamp(14px, 2.8vw, 32px);
+  width: 100%;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+  box-sizing: border-box;
+}
+
+.ark-homepage .champion-angler-mosaic-text {
+  grid-column: 1;
+  justify-self: center;
+  width: 100%;
+  max-width: 22rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-right: clamp(10px, 2vw, 28px);
+  min-width: 0;
+}
+
+.ark-homepage .champion-angler-mosaic-cards {
+  grid-column: 2;
+  align-self: start;
+  min-width: 0;
+}
+
+.ark-homepage .champion-angler-mosaic-extra {
+  grid-column: 3;
+  align-self: start;
+  min-width: 0;
+}
+
+.ark-homepage .champion-angler-extra-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: min(460px, 100%);
+  margin-left: auto;
+  border-radius: 10px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
+}
+
+/* 卡片网格 — 与中栏同宽顶对齐 extra-6 */
+.ark-homepage .champion-cards-wrap {
+  width: 100%;
+  padding: 0;
+}
+
+.ark-homepage .champion-cards-grid {
+  --card-gap: clamp(10px, 2vw, 16px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+  gap: var(--card-gap);
+  row-gap: var(--card-gap);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  justify-items: stretch;
+}
+
+@media (max-width: 991px) {
+  .ark-homepage .champion-angler-mosaic {
+    grid-template-columns: 1fr;
+    gap: clamp(20px, 4vw, 36px);
+  }
+
+  .ark-homepage .champion-angler-mosaic-text {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-right: 0;
+    min-height: unset;
+    align-self: center;
+    padding-block: clamp(6px, 2vw, 18px);
+    order: 1;
+  }
+
+  .ark-homepage .champion-angler-mosaic-cards,
+  .ark-homepage .champion-angler-mosaic-extra {
+    grid-column: 1 / -1;
+  }
+
+  .ark-homepage .champion-angler-mosaic-cards {
+    order: 2;
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .ark-homepage .champion-angler-mosaic-extra {
+    order: 3;
+  }
+
+  .ark-homepage .champion-angler-extra-img {
+    margin-inline: auto;
+    max-width: min(440px, 100%);
+  }
+}
+
+.ark-homepage .champion-cards-grid .champion-card {
+  width: 100%;
+  max-width: none;
+}
+
+.ark-homepage .champion-card-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 7 / 8;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1a1a1a;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* cover：铺满圆角框 */
+.ark-homepage .champion-card-photo img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 0.5s ease;
+}
+
+.ark-homepage .champion-card:hover .champion-card-photo img {
+  transform: scale(1.04);
+}
+
+.ark-homepage .champion-card-name {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  text-align: center;
+  margin-top: 12px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Born to Perform Section */
+.ark-homepage .born-perform-section {
+  position: relative;
+  min-height: auto;
+  padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px);
+  display: block;
+  overflow: hidden;
+}
+
+.ark-homepage .perform-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ark-homepage .perform-bg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  filter: brightness(0.38) saturate(0.85);
+}
+
+.ark-homepage .perform-overlay-dark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.ark-homepage .perform-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ark-homepage .perform-content-center {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+.ark-homepage .perform-title-text {
+  font-family: 'Brush Script MT', 'Dancing Script', cursive;
+  font-size: 90px;
+  color: var(--color-white);
+  letter-spacing: 4px;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.ark-homepage .perform-title-img {
+  max-width: min(92vw, 880px);
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  filter: drop-shadow(0 4px 28px rgba(0, 0, 0, 0.5));
+}
+
+.ark-homepage .perform-video-frame {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.ark-homepage .perform-video-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.ark-homepage .perform-video-screen img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ark-homepage .perform-video-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ark-homepage .perform-video-embed {
+  border: 0;
+}
+
+.ark-homepage .perform-video-chrome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.75) 40%, rgba(0, 0, 0, 0.88) 100%);
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.04em;
+}
+
+.ark-homepage .perform-time-left {
+  flex: 0 0 auto;
+  min-width: 4.5em;
+}
+
+.ark-homepage .perform-time-right {
+  flex: 0 0 auto;
+  min-width: 4.5em;
+  text-align: right;
+}
+
+.ark-homepage .perform-progress-track {
+  flex: 1;
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.22);
+  margin: 0 4px;
+}
+
+.ark-homepage .perform-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6ec5ff 0%, #9fd8ff 100%);
+}
+
+.ark-homepage .perform-scrub {
+  position: absolute;
+  left: 12%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .ark-homepage .promo-item {
+    width: 380px;
+  }
+
+  .ark-homepage .perform-title-text {
+    font-size: 65px;
+  }
+}
+
+@media (max-width: 700px) {
+  .ark-homepage .main-nav {
+    display: none;
+  }
+
+  .ark-homepage .header-inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ark-homepage .logo-link {
+    width: 176px;
+    transform: translateX(-22px);
+  }
+
+  .ark-homepage .header-actions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  /* ========== Champion Angler - 平板 ========== */
+  .ark-homepage .champion-angler-wrapper {
+    min-height: 540px;
+  }
+
+  .ark-homepage .champion-angler-bg-split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ark-homepage .champion-cards-grid {
+    --card-gap: clamp(10px, 2.5vw, 16px);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+  }
+
+  .ark-homepage .champion-card {
+    max-width: none;
+  }
+
+  .ark-homepage .champion-angler-mosaic-text .champion-title {
+    font-size: clamp(20px, 5.2vw, 30px);
+  }
+
+  .ark-homepage .champion-angler-mosaic-text .champion-signature {
+    max-width: 160px;
+  }
+
+  .ark-homepage .hero-with-nav .hero-main-title {
+    font-size: 20px;
+    white-space: normal;
+    margin: 0 0 6px;
+  }
+
+  .ark-homepage .hero-with-nav .hero-description {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 0 0 12px;
+    /* 小屏以容器全宽排字，更利于完整阅读 */
+    max-width: 100%;
+  }
+  
+  .ark-homepage .hero-content-outer {
+    padding-top: 56px;
+  }
+
+  .ark-homepage .hero-with-nav .hero-content-wrapper {
+    padding-bottom: 32px;
+  }
+  
+  .ark-homepage .perform-title-text {
+    font-size: 45px;
+  }
+  
+  .ark-homepage .promo-item {
+    width: 320px;
+    padding: 15px;
+  }
+  
+  .ark-homepage .logo-text {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 540px) {
+  .ark-homepage .champion-angler-wrapper {
+    min-height: 560px;
+  }
+
+  .ark-homepage .champion-angler-bg-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .ark-homepage .champion-angler-bg-panel img,
+  .ark-homepage .champion-angler-bg-full img {
+    object-position: center center;
+  }
+
+  .ark-homepage .champion-angler-content {
+    padding: 0 0 clamp(6px, 3vw, 14px);
+  }
+
+  .ark-homepage .champion-cards-wrap {
+    padding: 12px 16px clamp(8px, 3vw, 14px);
+  }
+
+  .ark-homepage .champion-angler-mosaic-text .champion-title {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+
+  .ark-homepage .champion-angler-mosaic-text .champion-title br {
+    display: none;
+  }
+
+  .ark-homepage .champion-angler-mosaic-text .champion-signature {
+    max-width: 120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ark-homepage .champion-cards-grid {
+    --card-gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .ark-homepage .champion-card-photo {
+    border-radius: 10px;
+  }
+
+  .ark-homepage .champion-card-name {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+}
+
+/* Champion Angler restore: effect-image layout */
+.ark-homepage .champion-angler-new {
+  background: #000;
+}
+
+.ark-homepage .champion-angler-wrapper {
+  min-height: clamp(560px, 44vw, 760px);
+  overflow: hidden;
+}
+
+.ark-homepage .champion-angler-bg-split {
+  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+}
+
+.ark-homepage .champion-angler-bg-panel {
+  background: #000;
+}
+
+.ark-homepage .champion-angler-bg-panel--left img,
+.ark-homepage .champion-angler-bg-full img {
+  object-position: center center;
+  filter: saturate(0.92);
+}
+
+.ark-homepage .champion-angler-bg-full {
+  background: #000;
+}
+
+.ark-homepage .champion-angler-bg-full img {
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.08);
+  transform-origin: center center;
+}
+
+.ark-homepage .champion-angler-bg-panel--right img {
+  object-fit: contain;
+  object-position: center top;
+}
+
+.ark-homepage .champion-angler-bg-overlay {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.68) 28%, rgba(0, 0, 0, 0.2) 58%, rgba(0, 0, 0, 0.58) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.08) 42%, rgba(0, 0, 0, 0.82) 100%);
+}
+
+.ark-homepage .champion-angler-content {
+  min-height: inherit;
+  padding: 0;
+  justify-content: stretch;
+}
+
+.ark-homepage .champion-angler-bottom {
+  min-height: inherit;
+}
+
+.ark-homepage .champion-angler-mosaic {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(clamp(90px, 11vw, 170px), 1fr) auto;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  min-height: inherit;
+  margin: 0;
+  padding: clamp(34px, 5vw, 76px) 0 0;
+}
+
+.ark-homepage .champion-angler-mosaic-text {
+  position: relative;
+  z-index: 3;
+  grid-column: 1;
+  grid-row: 1;
+  width: min(360px, calc(100% - 2 * var(--page-pad)));
+  max-width: none;
+  justify-self: start;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0;
+  margin-left: var(--page-pad);
+  text-align: left;
+}
+
+.ark-homepage .champion-angler-mosaic-text .champion-signature {
+  max-width: min(220px, 44vw);
+  margin: 0 0 12px;
+}
+
+.ark-homepage .champion-angler-mosaic-text .champion-title {
+  font-size: clamp(16px, 1.2vw, 22px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.18;
+  max-width: 18ch;
+}
+
+.ark-homepage .champion-angler-mosaic-cards {
+  position: relative;
+  z-index: 4;
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+  width: 100%;
+  min-width: 0;
+}
+
+.ark-homepage .champion-angler-mosaic-extra {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: clamp(-54px, -3vw, -18px);
+  right: 0;
+  width: min(58vw, 760px);
+  min-width: 280px;
+  pointer-events: none;
+}
+
+.ark-homepage .champion-angler-extra-img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ark-homepage .champion-cards-wrap {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--page-pad) clamp(18px, 3vw, 34px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--page-pad);
+  scrollbar-width: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 46%, rgba(0, 0, 0, 0) 100%);
+}
+
+.ark-homepage .champion-cards-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.ark-homepage .champion-cards-wrap::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 4px;
+}
+
+.ark-homepage .champion-cards-grid {
+  --card-gap: clamp(12px, 1.5vw, 20px);
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--card-gap);
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ark-homepage .champion-cards-grid .champion-card,
+.ark-homepage .champion-card {
+  flex: 0 0 clamp(178px, 18vw, 320px);
+  width: clamp(178px, 18vw, 320px);
+  max-width: none;
+  scroll-snap-align: start;
+}
+
+.ark-homepage .champion-card-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48);
+}
+
+.ark-homepage .champion-card-photo img {
+  object-fit: cover;
+}
+
+.ark-homepage .champion-card-name {
+  font-size: 18px;
+  line-height: 1.25;
+  margin: 10px 0 0;
+}
+
+.ark-homepage .champion-cards-grid .champion-card:nth-child(1) {
+  order: 1;
+}
+
+.ark-homepage .champion-cards-grid .champion-card:nth-child(2) {
+  order: 2;
+}
+
+.ark-homepage .champion-cards-grid .champion-card:nth-child(3) {
+  order: 6;
+}
+
+.ark-homepage .champion-cards-grid .champion-card:nth-child(4) {
+  order: 3;
+}
+
+.ark-homepage .champion-cards-grid .champion-card:nth-child(5) {
+  order: 4;
+}
+
+.ark-homepage .champion-cards-grid .champion-card:nth-child(6) {
+  order: 5;
+}
+
+@media (min-width: 1200px) {
+  .ark-homepage .champion-angler-mosaic-text {
+    margin-left: max(var(--page-pad), calc((100vw - 1340px) / 2 + var(--page-pad)));
+  }
+}
+
+@media (max-width: 768px) {
+  .ark-homepage .champion-angler-wrapper {
+    min-height: clamp(560px, 105vw, 660px);
+  }
+
+  .ark-homepage .champion-angler-bg-split {
+    grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+    grid-template-rows: 1fr;
+  }
+
+  .ark-homepage .champion-angler-mosaic {
+    grid-template-rows: auto minmax(clamp(88px, 18vw, 140px), 1fr) auto;
+    padding-top: clamp(30px, 8vw, 46px);
+  }
+
+  .ark-homepage .champion-angler-mosaic-extra {
+    top: -28px;
+    width: min(70vw, 460px);
+    min-width: 260px;
+    right: -2vw;
+  }
+
+  .ark-homepage .champion-angler-mosaic-text {
+    align-items: flex-start;
+    text-align: left;
+    padding: 0;
+    margin-left: var(--page-pad);
+    min-height: 0;
+  }
+
+  .ark-homepage .champion-angler-mosaic-text .champion-signature {
+    max-width: min(190px, 42vw);
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .ark-homepage .champion-angler-mosaic-text .champion-title {
+    font-size: clamp(14px, 3.6vw, 18px);
+  }
+
+  .ark-homepage .champion-cards-wrap {
+    padding: 0 var(--page-pad) 18px;
+  }
+
+  .ark-homepage .champion-cards-grid {
+    display: flex;
+    --card-gap: 14px;
+  }
+
+  .ark-homepage .champion-cards-grid .champion-card,
+  .ark-homepage .champion-card {
+    flex-basis: clamp(168px, 42vw, 230px);
+    width: clamp(168px, 42vw, 230px);
+  }
+}
+
+@media (max-width: 540px) {
+  .ark-homepage .champion-angler-wrapper {
+    min-height: 560px;
+  }
+
+  .ark-homepage .champion-angler-bg-panel img,
+  .ark-homepage .champion-angler-bg-full img {
+    object-position: center center;
+  }
+
+  .ark-homepage .champion-angler-bg-panel--right img {
+    object-position: center top;
+  }
+
+  .ark-homepage .champion-angler-mosaic-text .champion-title br {
+    display: block;
+  }
+
+  .ark-homepage .champion-card-photo {
+    border-radius: 8px;
+  }
+
+  .ark-homepage .champion-angler-mosaic-extra {
+    top: -18px;
+    width: 72vw;
+    min-width: 270px;
+    right: -18vw;
+  }
+
+  .ark-homepage .champion-card-name {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+}

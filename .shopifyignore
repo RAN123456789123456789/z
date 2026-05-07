@@ -1,0 +1,15 @@
+# IDE / 本地
+.cursor/
+
+# 日志与本地开发脚本
+*.log
+rename-images.ps1
+pack-theme-for-shopify.ps1
+
+# 常见不应进主题的目录（若日后出现）
+node_modules/
+.git/
+.shopify/
+__MACOSX/
+**/.DS_Store
+**/Thumbs.db

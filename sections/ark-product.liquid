@@ -1,0 +1,380 @@
+{{ 'ark-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ark-product.js' | asset_url }}" defer="defer"></script>
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign breadcrumb_collection = collection -%}
+{%- if breadcrumb_collection == blank and product.collections.size > 0 -%}
+  {%- for product_collection in product.collections -%}
+    {%- assign product_collection_handle = product_collection.handle | downcase -%}
+    {%- if product_collection_handle == 'rods' -%}
+      {%- assign breadcrumb_collection = product_collection -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if breadcrumb_collection == blank -%}
+    {%- assign breadcrumb_collection = product.collections.first -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign product_description_html = product.description | strip -%}
+{%- assign product_intro_html = product_description_html -%}
+{%- assign product_table_html = '' -%}
+{%- if product_description_html contains '<table' -%}
+  {%- assign description_parts = product_description_html | split: '<table' -%}
+  {%- assign product_intro_html = description_parts.first | strip -%}
+  {%- assign product_table_fragment = description_parts[1] -%}
+  {%- assign product_table_html = '<table' | append: product_table_fragment -%}
+{%- endif -%}
+{%- assign product_intro_text = product_intro_html | strip_html | replace: '&nbsp;', '' | strip -%}
+{%- assign product_table_text = product_table_html | strip_html | replace: '&nbsp;', '' | strip -%}
+{%- assign product_title_upper = product.title | upcase -%}
+{%- assign product_handle_downcase = product.handle | downcase -%}
+{%- assign is_gravity_product = false -%}
+{%- assign gravity_model = '' -%}
+{%- if product_title_upper contains 'GRAVITY' or product_handle_downcase contains 'gravity' -%}
+  {%- assign is_gravity_product = true -%}
+{%- endif -%}
+{%- if product_title_upper contains 'BFS' or product_handle_downcase contains 'bfs' -%}
+  {%- assign gravity_model = 'BFS' -%}
+{%- elsif product_title_upper contains 'BF-AVID' or product_title_upper contains 'BF AVID' or product_handle_downcase contains 'bf-avid' -%}
+  {%- assign gravity_model = 'BF-AVID' -%}
+{%- elsif product_title_upper contains 'GRAVITY 8' or product_handle_downcase contains 'gravity-8' -%}
+  {%- assign gravity_model = 'G8' -%}
+{%- elsif product_title_upper contains 'GRAVITY 7' or product_handle_downcase contains 'gravity-7' -%}
+  {%- assign gravity_model = 'G7' -%}
+{%- elsif product_title_upper contains 'GRAVITY 5' or product_handle_downcase contains 'gravity-5' -%}
+  {%- assign gravity_model = 'G5' -%}
+{%- elsif product_title_upper contains 'GRAVITY 3' or product_handle_downcase contains 'gravity-3' -%}
+  {%- assign gravity_model = 'G3' -%}
+{%- elsif product_title_upper contains 'GRAVITY 2' or product_handle_downcase contains 'gravity-2' -%}
+  {%- assign gravity_model = 'G2' -%}
+{%- elsif product_title_upper contains 'GRAVITY 1' or product_handle_downcase contains 'gravity-1' -%}
+  {%- assign gravity_model = 'G1' -%}
+{%- endif -%}
+
+<section class="ark-product-page{% if is_gravity_product %} ark-product-page--gravity{% endif %}" data-product-root data-product-handle="{{ product.handle }}">
+  <div class="container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">SHOP</a>
+      {%- if breadcrumb_collection != blank -%}
+        <span>&gt;</span>
+        <a href="{{ breadcrumb_collection.url }}">{{ breadcrumb_collection.title }}</a>
+      {%- endif -%}
+      <span>&gt;</span>
+      <span class="breadcrumb-current">{{ product.title }}</span>
+    </nav>
+
+    <h1 class="product-title-large product-title-large--standalone">{{ product.title }}</h1>
+
+    <div class="product-detail-grid">
+      <div class="product-gallery-area">
+        <div class="gallery-main-image">
+          {%- if product.featured_media.preview_image != blank -%}
+            <img
+              id="mainProductImage"
+              src="{{ product.featured_media.preview_image | image_url: width: 1200 }}"
+              width="1200"
+              height="1200"
+              alt="{{ product.featured_media.alt | default: product.title | escape }}">
+          {%- else -%}
+            <img
+              id="mainProductImage"
+              src="{{ 'white-bg/G5.webp' | asset_url }}"
+              width="1200"
+              height="1200"
+              alt="{{ product.title | escape }}">
+          {%- endif -%}
+        </div>
+
+        <div class="product-proof-points" aria-label="Product highlights">
+          <div class="product-proof-point">
+            <span>Product Type</span>
+            <strong>{{ product.type | default: product.vendor | default: 'ARK Gear' }}</strong>
+          </div>
+          <div class="product-proof-point">
+            <span>Model / SKU</span>
+            <strong>{{ current_variant.sku | default: current_variant.title }}</strong>
+          </div>
+          <div class="product-proof-point">
+            <span>Availability</span>
+            <strong>{% if current_variant.available %}In Stock{% else %}Out of Stock{% endif %}</strong>
+          </div>
+        </div>
+
+        <div class="gallery-thumbnails-row" aria-label="Product media thumbnails">
+          {%- if product.media.size > 0 -%}
+            {%- for media in product.media -%}
+              {%- if media.preview_image != blank -%}
+                <button
+                  type="button"
+                  class="gallery-thumb{% if forloop.first %} active{% endif %}"
+                  data-src="{{ media.preview_image | image_url: width: 1200 }}">
+                  <img src="{{ media.preview_image | image_url: width: 240 }}" width="240" height="240" alt="{{ media.alt | default: product.title | escape }} view {{ forloop.index }}">
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            <button type="button" class="gallery-thumb active" data-src="{{ 'white-bg/G5.webp' | asset_url }}">
+              <img src="{{ 'white-bg/G5.webp' | asset_url }}" width="240" height="240" alt="{{ product.title | escape }} view 1">
+            </button>
+            <button type="button" class="gallery-thumb" data-src="{{ 'white-bg/8.webp' | asset_url }}">
+              <img src="{{ 'white-bg/8.webp' | asset_url }}" width="240" height="240" alt="{{ product.title | escape }} view 2">
+            </button>
+            <button type="button" class="gallery-thumb" data-src="{{ 'extra-7.png' | asset_url }}">
+              <img src="{{ 'extra-7.png' | asset_url }}" width="240" height="240" alt="{{ product.title | escape }} view 3">
+            </button>
+            <button type="button" class="gallery-thumb" data-src="{{ 'pdp-lifestyle.jpg' | asset_url }}">
+              <img src="{{ 'pdp-lifestyle.jpg' | asset_url }}" width="240" height="240" alt="{{ product.title | escape }} view 4">
+            </button>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="product-info-area">
+        <div class="product-rating-line">
+          <span class="star-rating" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span>
+          <span class="review-count">0 Reviews</span>
+          <span class="review-separator">|</span>
+          <a class="write-review-link" href="#reviews">Write a review</a>
+        </div>
+
+        {%- form 'product', product, id: 'ArkProductForm', class: 'ark-product-form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" id="ArkVariantId" value="{{ current_variant.id }}">
+
+          <div class="product-options-v2">
+            {%- for option in product.options_with_values -%}
+              {%- assign option_name_downcase = option.name | downcase -%}
+              <div class="option-row-v2">
+                <label class="option-label-v2">Select {{ option.name }}</label>
+
+                {%- if option_name_downcase contains 'hand' -%}
+                  <div class="radio-group">
+                    {%- for value in option.values -%}
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="option-{{ forloop.parentloop.index0 }}"
+                          value="{{ value | escape }}"
+                          {% if option.selected_value == value %}checked{% endif %}
+                          data-option-index="{{ forloop.parentloop.index0 }}">
+                        <span class="radio-circle"></span>
+                        <span class="radio-text">{{ value }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                {%- else -%}
+                  <div class="select-wrapper">
+                    <select class="custom-select" name="option-{{ forloop.index0 }}" data-option-index="{{ forloop.index0 }}">
+                      <option value="" disabled {% if option.selected_value == blank %}selected{% endif %}>PLEASE CHOOSE...</option>
+                      {%- for value in option.values -%}
+                        <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>
+                      {%- endfor -%}
+                    </select>
+                    <span class="select-arrow" aria-hidden="true">&#9662;</span>
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <div class="stock-status">
+            <span class="stock-dot{% unless current_variant.available %} out{% endunless %}"></span>
+            <span id="ArkStockText">
+              {% if current_variant.available %}In stock, ready to ship{% else %}Out of stock{% endif %}
+            </span>
+          </div>
+
+          <div class="product-price-v2">
+            <span class="price-amount" id="ArkPriceText">{{ current_variant.price | money_with_currency }}</span>
+          </div>
+
+          <div class="product-actions-v2">
+            <div class="qty-selector-v2">
+              <button type="button" class="qty-btn-v2 minus" aria-label="Decrease quantity">-</button>
+              <input type="number" name="quantity" value="1" min="1" max="10" class="qty-input-v2" aria-label="Quantity">
+              <button type="button" class="qty-btn-v2 plus" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn-add-cart-v2 add-to-cart add-to-cart-btn" type="submit" name="add" data-add-to-cart {% unless current_variant.available %}disabled{% endunless %}>ADD TO CART</button>
+            <button class="btn-buy-now-v2" type="button" data-buy-now {% unless current_variant.available %}disabled{% endunless %}>BUY NOW</button>
+          </div>
+          <div class="ark-product-message" data-product-message aria-live="polite" hidden></div>
+        {%- endform -%}
+      </div>
+    </div>
+
+    <div class="product-tabs-area">
+      <div class="tabs-navigation" role="tablist">
+        <button type="button" class="tab-nav-item active" data-tab="description" role="tab" aria-selected="true">DESCRIPTION</button>
+        <button type="button" class="tab-nav-item" data-tab="technical" role="tab" aria-selected="false">TECHNICAL INTRODUCTION</button>
+        <button type="button" class="tab-nav-item" data-tab="specs" role="tab" aria-selected="false">SPECIFICATIONS</button>
+      </div>
+
+      <div class="tabs-content-wrapper">
+        <div class="tab-content-panel active" id="description" role="tabpanel">
+          {%- if product_intro_text != blank -%}
+            <div class="description-split-layout">
+              <div class="description-text-side">
+                {{ product_intro_html }}
+              </div>
+              <div class="description-image-side">
+                {% if product.featured_media.preview_image != blank %}
+                  <img src="{{ product.featured_media.preview_image | image_url: width: 900 }}" width="900" height="900" alt="{{ product.featured_media.alt | default: product.title | escape }}" loading="lazy">
+                {% elsif product.featured_image != blank %}
+                  <img src="{{ product.featured_image | image_url: width: 900 }}" width="900" height="900" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy">
+                {% else %}
+                  <img src="{{ 'pdp-description-side.png' | asset_url }}" width="900" height="900" alt="{{ product.title | escape }}" loading="lazy">
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="product-lifestyle-wide product-lifestyle-wide--in-tab">
+              {% if product.metafields.custom.lifestyle_image != blank %}
+                <img src="{{ product.metafields.custom.lifestyle_image.value | image_url: width: 1920 }}" width="1920" height="1080" alt="{{ product.title | escape }}" loading="lazy">
+              {% elsif section.settings.lifestyle_image != blank %}
+                <img src="{{ section.settings.lifestyle_image | image_url: width: 1920 }}" width="1920" height="1080" alt="Fishing with ARK" loading="lazy">
+              {% else %}
+                <img src="{{ 'pdp-lifestyle.jpg' | asset_url }}" width="1920" height="1080" alt="Fishing with ARK" loading="lazy">
+              {% endif %}
+            </div>
+          {%- else -%}
+            <div class="product-tab-empty">This page has no content.</div>
+          {%- endif -%}
+        </div>
+
+        <div class="tab-content-panel" id="technical" role="tabpanel">
+          {%- if product.metafields.custom.technical_introduction != blank -%}
+            <div class="product-tab-rte rte">
+              {{ product.metafields.custom.technical_introduction | metafield_tag }}
+            </div>
+          {%- elsif is_gravity_product -%}
+            <div class="gravity-technical-intro" data-gravity-model="{{ gravity_model }}">
+              {%- if gravity_model == 'G2' or gravity_model == 'G5' or gravity_model == 'G7' or gravity_model == 'G8' or gravity_model == 'BFS' -%}
+                <article class="gravity-tech-row">
+                  <div class="gravity-tech-media">
+                    <img src="https://arkrods.com/cdn/shop/files/IMG_1391.jpg?v=1656486455&amp;width=1600" width="1600" height="900" alt="Gravity Control System reel components" loading="lazy">
+                  </div>
+                  <div class="gravity-tech-copy">
+                    <h3>Gravity Control System</h3>
+                    <p>The patented, adaptive magnetic braking system was developed for casting great distances and an effortless casting experience. A total of 60 settings (20 on each of the 3 dial positions) gives an angler the ability to fine tune the reel for the ultimate in adjustability. This covers everything from ultra finesse to heavy flipping and pitching presentations.</p>
+                  </div>
+                </article>
+              {%- endif -%}
+
+              {%- if gravity_model == 'G7' or gravity_model == 'G8' or gravity_model == 'BFS' -%}
+                <article class="gravity-tech-row gravity-tech-row--reverse">
+                  <div class="gravity-tech-media">
+                    <img src="https://arkrods.com/cdn/shop/files/spool.jpg?v=1658279902&amp;width=1600" width="1600" height="900" alt="Gravity reel spool" loading="lazy">
+                  </div>
+                  <div class="gravity-tech-copy">
+                    <h3>Floating Cast Shaft</h3>
+                    <p>The Floating Cast Shaft is fully dis-engaged from the gear side during casting. This reduces vibration, adds casting stability, and greatly increases casting distance.</p>
+                    <h3>Feather Light Spool</h3>
+                    <p>This spool is made from aviation-grade duralumin. It utilizes the latest in cutting edge technology with improvements in structural design materials. This brings an amazing strength to weight ratio for the ultimate in spool design.</p>
+                  </div>
+                </article>
+              {%- endif -%}
+
+              <article class="gravity-tech-row">
+                <div class="gravity-tech-media">
+                  <img src="https://arkrods.com/cdn/shop/files/IMG_1393.jpg?v=1656488621&amp;width=1600" width="1600" height="900" alt="Cone shaped line guide" loading="lazy">
+                </div>
+                <div class="gravity-tech-copy">
+                  <h3>Cone Shaped Line Guide</h3>
+                  <p>The tapered line guide ring effectively reduces frictional resistance on the line therefore greatly improving casting distance.</p>
+                </div>
+              </article>
+
+              <article class="gravity-tech-row gravity-tech-row--reverse">
+                <div class="gravity-tech-media">
+                  <img src="https://arkrods.com/cdn/shop/files/IMG_1362.jpg?v=1656488916&amp;width=1600" width="1600" height="900" alt="Gravity reel gear system" loading="lazy">
+                </div>
+                <div class="gravity-tech-copy">
+                  <h3>Reinforced Brass Gears</h3>
+                  <p>The gear system is custom-made from a hard copper alloy material with excellent mechanical properties. The gears feature multi-pass forging and precision machining which greatly improves gear strength and durability. The main gear size was also increased for unrivaled performance.</p>
+                  <h3>Hyper Smooth Transmission</h3>
+                  <p>The main gears are precision forged to bring you smoothest reel available today. We reduced weight and vibration by as much as 50%.</p>
+                </div>
+              </article>
+
+              <article class="gravity-tech-row">
+                <div class="gravity-tech-media">
+                  <img src="https://arkrods.com/cdn/shop/files/IMG_1359.jpg?v=1656489001&amp;width=1600" width="1600" height="900" alt="Gravity aluminum alloy frame" loading="lazy">
+                </div>
+                <div class="gravity-tech-copy">
+                  <h3>Aluminum Alloy Frame</h3>
+                  <p>The all-metal main body, sturdy main structure design, and precision die-casting technology improves strength and reduces weight. It also provides the best possible structural conditions for the additional components.</p>
+                </div>
+              </article>
+
+              {%- if gravity_model == 'G3' or gravity_model == 'G5' -%}
+                <article class="gravity-tech-row gravity-tech-row--reverse">
+                  <div class="gravity-tech-media">
+                    <img src="https://arkrods.com/cdn/shop/files/lineindicater.jpg?v=1658279902&amp;width=1600" width="1600" height="900" alt="Carbon fiber side plate with line indicator" loading="lazy">
+                  </div>
+                  <div class="gravity-tech-copy">
+                    <h3>Carbon Fiber Side Plate with Line Indicator</h3>
+                    <p>50% lighter than our aluminum alloy competition, this carbon fiber side plate is extremely strong and ultra lightweight.</p>
+                  </div>
+                </article>
+              {%- endif -%}
+
+              {%- if gravity_model == 'G2' or gravity_model == 'G7' or gravity_model == 'G8' or gravity_model == 'BFS' -%}
+                <article class="gravity-tech-row">
+                  <div class="gravity-tech-media">
+                    <img src="https://arkrods.com/cdn/shop/files/IMG_1394.jpg?v=1656489321&amp;width=1600" width="1600" height="900" alt="C3 Force Drag system" loading="lazy">
+                  </div>
+                  <div class="gravity-tech-copy">
+                    <h3>C3 Force Drag</h3>
+                    <p>(Carbon, Compact, Competition) Developed to be smooth and strong utilizing new brake washer materials and brake grease, this drag system adapts to different environments with ease. It provides the smoothest braking curve available under a variety of conditions and settings.</p>
+                  </div>
+                </article>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            <div class="product-tab-empty">This page has no content.</div>
+          {%- endif -%}
+        </div>
+
+        <div class="tab-content-panel" id="specs" role="tabpanel">
+          {%- if product.metafields.custom.specification != blank -%}
+            <div class="spec-table-scroll product-tab-table rte">
+              {{ product.metafields.custom.specification | metafield_tag }}
+            </div>
+          {%- elsif product_table_text != blank -%}
+            <div class="spec-table-scroll product-tab-table">
+              {{ product_table_html }}
+            </div>
+          {%- else -%}
+            <div class="product-tab-empty">This page has no content.</div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="ArkProductVariants">
+  {{ product.variants | json }}
+</script>
+
+{% schema %}
+{
+  "name": "ARK Product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product Page Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "lifestyle_image",
+      "label": "Lifestyle banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "description_side_image",
+      "label": "Description column image"
+    }
+  ]
+}
+{% endschema %}

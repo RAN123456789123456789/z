@@ -1,0 +1,29 @@
+/* ARK 页脚：默认两列链字重与参考稿一致 */
+.site-footer__linklist--ark-defaults a {
+  font-weight: 600;
+}
+
+@media only screen and (min-width: 960px) {
+  .site-footer > .page-width > .grid {
+    display: grid;
+    grid-template-columns: max-content max-content clamp(340px, 30vw, 460px);
+    column-gap: clamp(88px, 12vw, 260px);
+    align-items: start;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .site-footer > .page-width > .grid > .grid__item {
+    float: none;
+    width: auto !important;
+    padding-left: 0;
+  }
+
+  .site-footer > .page-width > .grid > .grid__item[data-type="newsletter"] {
+    width: clamp(340px, 30vw, 460px) !important;
+  }
+
+  .site-footer .footer__item-padding {
+    padding-right: 0;
+  }
+}

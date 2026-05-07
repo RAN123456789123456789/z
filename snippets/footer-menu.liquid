@@ -1,0 +1,63 @@
+{%- liquid
+  assign list = linklists[block.settings.menu]
+  assign use_ark_defaults = false
+  assign col = menu_column | default: 0
+  if col >= 1 and col <= 2
+    if list.links.size == 0
+      assign use_ark_defaults = true
+    elsif list.links.size < 2
+      assign use_ark_defaults = true
+    endif
+  endif
+-%}
+
+{%- if use_ark_defaults -%}
+  {%- if block.settings.show_footer_title -%}
+    {%- if col == 1 -%}
+      {%- assign ark_menu_heading = 'Shop' -%}
+    {%- else -%}
+      {%- assign ark_menu_heading = 'Policies' -%}
+    {%- endif -%}
+    <h2 class="h4 footer__title small--hide">{{ ark_menu_heading }}</h2>
+    <button type="button" class="h4 footer__title collapsible-trigger collapsible-trigger-btn medium-up--hide" aria-controls="Footer-{{ block.id }}">
+      {{ ark_menu_heading }}
+      {%- render 'collapsible-icons' -%}
+    </button>
+  {%- endif -%}
+  <div
+    {% if block.settings.show_footer_title %}
+      id="Footer-{{ block.id }}" class="collapsible-content collapsible-content--small"
+    {% endif %}>
+    <div class="collapsible-content__inner">
+      <div class="footer__collapsible{% unless block.settings.show_footer_title %} footer_collapsible--disabled{% endunless %}">
+        <ul class="no-bullets site-footer__linklist site-footer__linklist--ark-defaults">
+          {%- render 'ark-footer-menu-defaults', column: col -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+{%- elsif list.links.size > 0 -%}
+  {%- if block.settings.show_footer_title -%}
+    <h2 class="h4 footer__title small--hide">
+      {{ list.title }}
+    </h2>
+    <button type="button" class="h4 footer__title collapsible-trigger collapsible-trigger-btn medium-up--hide" aria-controls="Footer-{{ block.id }}">
+      {{ list.title }}
+      {%- render 'collapsible-icons' -%}
+    </button>
+  {%- endif -%}
+  <div
+    {% if block.settings.show_footer_title %}
+      id="Footer-{{ block.id }}" class="collapsible-content collapsible-content--small"
+    {% endif %}>
+    <div class="collapsible-content__inner">
+      <div class="footer__collapsible{% unless block.settings.show_footer_title %} footer_collapsible--disabled{% endunless %}">
+        <ul class="no-bullets site-footer__linklist">
+          {%- for link in list.links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

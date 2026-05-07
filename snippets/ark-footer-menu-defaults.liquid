@@ -1,0 +1,15 @@
+{%- comment -%}
+  ARK 参考稿两列：column 1 = 主链；column 2 = 政策/计划。
+  与静态稿路径一致，页面需在后台存在对应 handle。
+{%- endcomment -%}
+{%- if column == 1 -%}
+  <li><a href="{{ routes.root_url }}">Home</a></li>
+  <li><a href="/pages/contact">Contact Us</a></li>
+  <li><a href="/pages/new-dealer-registration">Dealer Registration</a></li>
+  <li><a href="/pages/catalogs-brand-assets">Catalogs &amp; Brand Assets</a></li>
+{%- elsif column == 2 -%}
+  <li><a href="/policies">Policies</a></li>
+  <li><a href="/pages/warranty">Warranty</a></li>
+  <li><a href="/pages/discount-program">Discount Program</a></li>
+  <li><a href="/pages/affiliate-program">Affiliate Program</a></li>
+{%- endif -%}

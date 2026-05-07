@@ -1,0 +1,814 @@
+﻿{{ 'ark-homepage.css' | asset_url | stylesheet_tag }}
+{{ 'ark-new-arrivals.css' | asset_url | stylesheet_tag }}
+{{ 'ark-shop-by-category.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ark-homepage.js' | asset_url }}" defer="defer"></script>
+
+<section class="ark-homepage">
+  <!-- Hero Section with Navigation -->
+  <section class="hero-with-nav">
+    {%- render 'ark-top-toolbar',
+      location: 'homepage',
+      show_social: true,
+      show_locale_selector: false,
+      show_currency_selector: true
+    -%}
+
+    <!-- Header: Transparent top bar -->
+    <header class="main-header" role="banner">
+      <div class="container header-inner">
+        <div class="logo">
+          <a href="{{ routes.root_url }}" class="logo-link" aria-label="Team ARK home">
+            <img class="logo-img logo-img--asset" src="{{ 'team-ark-logo.png' | asset_url }}" width="2578" height="311" alt="Team ARK">
+          </a>
+        </div>
+
+        {%- render 'ark-static-nav', variant: 'homepage' -%}
+
+        <div class="header-actions">
+          <a href="{{ routes.search_url }}" class="search-pill">
+            <span>SEARCH</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero-full-bg" aria-hidden="true">
+      {% if section.settings.hero_image != blank %}
+        <img src="{{ section.settings.hero_image | image_url: width: 1920 }}" width="1920" height="1072" alt="">
+      {% else %}
+        <img src="{{ 'hero-bg.jpg' | asset_url }}" width="5483" height="3060" alt="">
+      {% endif %}
+    </div>
+
+    <div class="hero-body">
+      <div class="container hero-content-outer">
+        <div class="hero-content-wrapper">
+          <div class="hero-text-content">
+            <h1 class="hero-main-title">{{ section.settings.hero_title | default: 'Gravity Series Casting Reel' }}</h1>
+            <p class="hero-description">{{ section.settings.hero_description | default: 'The patented, adaptive magnetic braking system was developed for casting great distances and an effortless casting experience. A total of 60 settings (20 on each of the 3 dial positions) gives an angler the ability to fine tune the reel for the ultimate in adjustability. This covers everything from ultra finesse to heavy flipping and pitching presentations.(Apply with G2/G5/G7/G8/BFS)' }}</p>
+            <a href="{{ section.settings.hero_button_link | default: '/collections/all' }}" class="cta-button">
+              {{ section.settings.hero_button_text | default: 'ENTER STORE' }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6h15l-1.5 9h-12z"></path>
+                <circle cx="9" cy="20" r="1"></circle>
+                <circle cx="18" cy="20" r="1"></circle>
+                <path d="M6 6 5 3H2"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS锛氬竷灞€涓嶅彉锛?2rem銆佷竴琛屽潎鍒嗭級锛涘浘鍦ㄦ牸鍐呮斁澶?1.5 鍊嶈鍒囨樉绀?-->
+  <div class="ark-new-arrivals">
+    <section class="new-arrivals-section">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-main-title">{{ section.settings.new_arrivals_title | default: 'NEW ARRIVALS' }}</h2>
+          <a href="{{ section.settings.new_arrivals_link | default: '/collections/all' }}" class="view-all-link">View All</a>
+        </div>
+      </div>
+      <div class="new-arrivals-row-scroll">
+        <div class="products-row" role="list">
+          {%- assign manual_arrival_handles = '' -%}
+          {%- assign top_four_images = 'category-rods.jpg|new-arrival-3.jpg|promo-3.jpg|new-arrival-4.jpg' | split: '|' -%}
+          {%- assign top_four_handles = 'cobb-series-gen-ii-casting-rod|gravity-2|gravity-bass-finesse-series-rod|randall-tharp-signature-flipping-jig' | split: '|' -%}
+          {%- assign top_four_titles = 'COBB SERIES GEN II CASTING ROD|GRAVITY 2|GRAVITY BASS FINESSE SERIES ROD|ARK RANDALL THARP SIGNATURE FLIPPING JIG' | split: '|' -%}
+          {%- for top_four_image in top_four_images -%}
+            {%- assign top_four_index = forloop.index0 -%}
+            {%- assign top_four_handle = top_four_handles[top_four_index] -%}
+            {%- assign top_four_product = all_products[top_four_handle] -%}
+            {%- assign top_four_fallback_title = top_four_titles[top_four_index] -%}
+            {%- assign top_four_title = top_four_product.title | default: top_four_fallback_title -%}
+            {%- if top_four_product != blank -%}
+              {%- assign top_four_link = top_four_product.url -%}
+            {%- else -%}
+              {%- assign top_four_link = top_four_handle | prepend: '/products/' -%}
+            {%- endif -%}
+            {%- assign manual_arrival_handles = manual_arrival_handles | append: '|' | append: top_four_handle | append: '|' -%}
+            <div class="product-item product-item--top-four" role="listitem">
+              <a href="{{ top_four_link }}" class="product-card-link" aria-label="{{ top_four_title | escape }}">
+                <div class="product-image-box">
+                  <img src="{{ top_four_image | asset_url }}" width="2048" height="2048" alt="{{ top_four_title | escape }}" loading="lazy">
+                </div>
+                <div class="product-info">
+                  <h3 class="product-item-name">{{ top_four_title }}</h3>
+                  {%- if top_four_product != blank -%}
+                    <p class="product-item-price">{{ top_four_product.price | money_with_currency }}</p>
+                  {%- endif -%}
+                </div>
+              </a>
+            </div>
+          {%- endfor -%}
+
+          {%- assign new_arrivals_collection = section.settings.new_arrivals_collection -%}
+          {%- if new_arrivals_collection == blank -%}
+            {%- assign new_arrivals_collection = collections['new-arrivals'] -%}
+          {%- endif -%}
+
+          {%- if new_arrivals_collection != blank -%}
+            {%- for product in new_arrivals_collection.products limit: 16 -%}
+              {%- assign product_handle_token = '|' | append: product.handle | append: '|' -%}
+              {%- unless manual_arrival_handles contains product_handle_token -%}
+                <div class="product-item product-item--collection" role="listitem">
+                  <a href="{{ product.url | within: new_arrivals_collection }}" class="product-card-link" aria-label="{{ product.title | escape }}">
+                    <div class="product-image-box">
+                      {%- if product.featured_image != blank -%}
+                        <img src="{{ product.featured_image | image_url: width: 900 }}" width="900" height="900" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy">
+                      {%- else -%}
+                        <img src="{{ 'rod-2.jpg' | asset_url }}" width="2048" height="2048" alt="{{ product.title | escape }}" loading="lazy">
+                      {%- endif -%}
+                    </div>
+                    <div class="product-info">
+                      <h3 class="product-item-name">{{ product.title }}</h3>
+                      <p class="product-item-price">{{ product.price | money_with_currency }}</p>
+                    </div>
+                  </a>
+                </div>
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Shop by Category锛歛rk-shop-by-category.css 鈥?妯粦鍖哄叏灞忓銆佺害 2.6 寮犮€佹棤婊氬姩鏉?-->
+  <div class="ark-shop-by-category">
+    <section class="categories-section" aria-label="Shop by category">
+      <div class="container">
+        <h2 class="section-title-centered">{{ section.settings.categories_title | default: 'SHOP BY CATEGORY' }}</h2>
+      </div>
+      <div class="categories-row-scroll">
+        <div class="categories-row" role="list">
+          {% for block in section.blocks %}
+            {% if block.type == 'category' %}
+              <div class="category-box" role="listitem" {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.link | default: '/collections/all' }}">
+                  {% assign category_h = block.settings.title | downcase | strip %}
+                  <div class="category-bg-image">
+                    {% if block.settings.image != blank %}
+                      <img src="{{ block.settings.image | image_url: width: 800 }}" width="800" height="1076" alt="{{ block.settings.title | escape }}">
+                    {% else %}
+                      {% if category_h contains 'spinning' %}
+                        <img src="{{ 'extra-7.png' | asset_url }}" width="680" height="914" alt="{{ block.settings.title | escape }}" loading="lazy">
+                      {% elsif category_h contains 'casting' %}
+                        <img src="{{ 'promo-4.png' | asset_url }}" width="680" height="920" alt="{{ block.settings.title | escape }}" loading="lazy">
+                      {% elsif category_h contains 'rod' %}
+                        <img src="{{ 'extra-8.png' | asset_url }}" width="680" height="916" alt="{{ block.settings.title | escape }}" loading="lazy">
+                      {% else %}
+                        {% assign category_images = 'extra-8.png|promo-4.png|extra-7.png' | split: '|' %}
+                        {% assign cat_index = forloop.index0 | modulo: 3 %}
+                        <img src="{{ category_images[cat_index] | asset_url }}" width="680" height="916" alt="{{ block.settings.title | escape }}" loading="lazy">
+                      {% endif %}
+                    {% endif %}
+                  </div>
+                  <div class="category-overlay"></div>
+                  <div class="category-info">
+                    <div class="category-info-main">
+                      <h3 class="category-name">{{ block.settings.title | default: 'CATEGORY' }}</h3>
+                      {% if category_h contains 'spinning' %}
+                        <p class="category-desc">ELEGANTLY CRAFTED SPINNING REEL FOR EFFORTLESS RETRIEVE AND RELIABLE POWER.</p>
+                      {% elsif category_h contains 'casting' %}
+                        <p class="category-desc">SMOOTH, PRECISE, POWERFUL. BUILT FOR EVERY CAST.</p>
+                      {% elsif category_h contains 'rod' %}
+                        <p class="category-desc">WHERE SENSITIVITY MEETS STRENGTH, EVERY CAST COUNTS.</p>
+                      {% elsif block.settings.subtitle != blank %}
+                        <p class="category-desc">{{ block.settings.subtitle | newline_to_br }}</p>
+                      {% elsif section.settings.categories_shared_subtitle != blank %}
+                        <p class="category-desc">{{ section.settings.categories_shared_subtitle | newline_to_br }}</p>
+                      {% endif %}
+                    </div>
+                    <span class="category-btn">SHOP NOW &gt;</span>
+                  </div>
+                </a>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Tuned by Champions Banner -->
+  <section class="champions-banner-full" aria-label="Tuned by BASS Champions">
+    {% if section.settings.champions_banner != blank %}
+      <img src="{{ section.settings.champions_banner | image_url: width: 1920 }}" width="1920" height="610" alt="Tuned by BASS Champions">
+    {% else %}
+      <img src="{{ 'tuned-champions.png' | asset_url }}" width="381" height="121" alt="Tuned by BASS Champions">
+    {% endif %}
+  </section>
+
+  <!-- Time Limited Promotion -->
+  <section class="promotion-section">
+    <div class="container">
+      <div class="section-header-row">
+        <h2 class="section-main-title">{{ section.settings.promotion_title | default: 'TIME-LIMITED PROMOTION' }}</h2>
+      </div>
+    </div>
+    <div class="promo-marquee-wrapper">
+      <div class="promo-marquee">
+        {% assign promo_collection = collections['sale'] %}
+        {% if promo_collection != blank %}
+          {% for promo_product in promo_collection.products limit: 24 %}
+            <div class="promo-item">
+              <a href="{{ promo_product.url | within: promo_collection }}" aria-label="{{ promo_product.title | escape }}">
+                <div class="promo-image-wrap">
+                  {% if promo_product.featured_image != blank %}
+                    <img src="{{ promo_product.featured_image | image_url: width: 600 }}" width="600" height="600" alt="{{ promo_product.featured_image.alt | default: promo_product.title | escape }}" loading="lazy">
+                  {% endif %}
+                </div>
+                <h4 class="promo-item-name">{{ promo_product.title }}</h4>
+                  <div class="star-rating" aria-hidden="true">*****</div>
+                <p class="promo-price">
+                  {% if promo_product.compare_at_price > promo_product.price %}
+                    <span class="old-price">{{ promo_product.compare_at_price | money_with_currency }}</span>
+                  {% endif %}
+                  {{ promo_product.price | money_with_currency }}
+                </p>
+              </a>
+            </div>
+          {% endfor %}
+        {% endif %}
+        {% comment %}
+        Manual promotion blocks are disabled. This row now reads products from the collection handle "sale".
+        {% for block in section.blocks %}
+          {% if block.type == 'promo_product' %}
+            {% assign promo_product = block.settings.product %}
+            {% assign promo_link = promo_product.url | default: block.settings.product_url | default: '/collections/all' %}
+            <div class="promo-item" {{ block.shopify_attributes }}>
+              <a href="{{ promo_link }}">
+                <div class="promo-image-wrap">
+                  {% if block.settings.image != blank %}
+                    <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}">
+                  {% elsif promo_product.featured_image != blank %}
+                    <img src="{{ promo_product.featured_image | image_url: width: 600 }}" alt="{{ promo_product.title | escape }}">
+                  {% else %}
+                    {% assign promo_images = 'white-bg/8.webp|white-bg/J110SP-58.webp|rod-bc2.jpg|white-bg/G5.webp|lure.png|accessory.png' | split: '|' %}
+                    {% assign promo_index = forloop.index0 | modulo: 6 %}
+                    <img src="{{ promo_images[promo_index] | asset_url }}" alt="{{ block.settings.title | escape }}">
+                  {% endif %}
+                </div>
+                <h4 class="promo-item-name">{{ promo_product.title | default: block.settings.title | default: 'Product Name' }}</h4>
+                {% if block.settings.show_rating %}
+                  <div class="star-rating">鈽呪槄鈽呪槄鈽?/div>
+                {% endif %}
+                <p class="promo-price">
+                  {% if block.settings.old_price != blank %}
+                    <span class="old-price">{{ block.settings.old_price }}</span>
+                  {% endif %}
+                  {% if promo_product.price != blank %}
+                    {{ promo_product.price | money_with_currency }}
+                  {% else %}
+                    {{ block.settings.price | default: '0.00' }}
+                  {% endif %}
+                </p>
+              </a>
+            </div>
+          {% endif %}
+        {% endfor %}
+        {% endcomment %}
+        {% comment %}
+        Duplicate for seamless loop, disabled because this row now scrolls manually.
+        <!-- Duplicate for seamless loop -->
+        {% for block in section.blocks %}
+          {% if block.type == 'promo_product' %}
+            {% assign promo_product = block.settings.product %}
+            {% assign promo_link = promo_product.url | default: block.settings.product_url | default: '/collections/all' %}
+            <div class="promo-item" {{ block.shopify_attributes }}>
+              <a href="{{ promo_link }}">
+                <div class="promo-image-wrap">
+                  {% if block.settings.image != blank %}
+                    <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}">
+                  {% elsif promo_product.featured_image != blank %}
+                    <img src="{{ promo_product.featured_image | image_url: width: 600 }}" alt="{{ promo_product.title | escape }}">
+                  {% else %}
+                    {% assign promo_images = 'white-bg/8.webp|white-bg/J110SP-58.webp|rod-bc2.jpg|white-bg/G5.webp|lure.png|accessory.png' | split: '|' %}
+                    {% assign promo_index = forloop.index0 | modulo: 6 %}
+                    <img src="{{ promo_images[promo_index] | asset_url }}" alt="{{ block.settings.title | escape }}">
+                  {% endif %}
+                </div>
+                <h4 class="promo-item-name">{{ promo_product.title | default: block.settings.title | default: 'Product Name' }}</h4>
+                {% if block.settings.show_rating %}
+                  <div class="star-rating">鈽呪槄鈽呪槄鈽?/div>
+                {% endif %}
+                <p class="promo-price">
+                  {% if block.settings.old_price != blank %}
+                    <span class="old-price">{{ block.settings.old_price }}</span>
+                  {% endif %}
+                  {% if promo_product.price != blank %}
+                    {{ promo_product.price | money_with_currency }}
+                  {% else %}
+                    {{ block.settings.price | default: '0.00' }}
+                  {% endif %}
+                </p>
+              </a>
+            </div>
+          {% endif %}
+        {% endfor %}
+        {% endcomment %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Champion Angler Collection - 鍏ㄦ柊鐙珛璁捐 -->
+  <section class="champion-angler-new" aria-labelledby="champion-angler-title">
+    <div class="champion-angler-wrapper">
+      <!-- 鑳屾櫙灞傦細鍙屾爮鍥炬垨鍗曞紶鍏ㄥ -->
+      <div class="champion-angler-bg" aria-hidden="true">
+        {% if section.settings.angler_right_image != blank %}
+          <div class="champion-angler-bg-split">
+            <div class="champion-angler-bg-panel champion-angler-bg-panel--left">
+              {% if section.settings.angler_hero_bg != blank %}
+                <img src="{{ section.settings.angler_hero_bg | image_url: width: 1920 }}" width="1920" height="1920" alt="">
+              {% else %}
+                <img src="{{ 'champions/DST_37201.png' | asset_url }}" width="933" height="933" alt="">
+              {% endif %}
+            </div>
+            <div class="champion-angler-bg-panel champion-angler-bg-panel--right">
+              <img src="{{ section.settings.angler_right_image | image_url: width: 1200 }}" width="1200" height="1200" alt="">
+            </div>
+          </div>
+        {% else %}
+          <div class="champion-angler-bg-full">
+            {% if section.settings.angler_hero_bg != blank %}
+              <img src="{{ section.settings.angler_hero_bg | image_url: width: 1920 }}" width="1920" height="1920" alt="">
+            {% else %}
+              <img src="{{ 'champions/DST_37201.png' | asset_url }}" width="933" height="933" alt="">
+            {% endif %}
+          </div>
+        {% endif %}
+        <div class="champion-angler-bg-overlay"></div>
+      </div>
+
+      <!-- 鍐呭灞傦細搴曢儴涓€琛屻€屽乏鏍囬 | 涓崱鐗?| 鍙?extra-6銆嶏紝椤剁紭瀵归綈 -->
+      <div class="champion-angler-content">
+        <div class="champion-angler-bottom">
+          <div class="champion-angler-mosaic">
+            <div class="champion-angler-mosaic-text">
+              {% if section.settings.angler_signature != blank %}
+                <img class="champion-signature" src="{{ section.settings.angler_signature | image_url: width: 400 }}" width="400" height="105" alt="" loading="lazy">
+              {% else %}
+                <img class="champion-signature" src="{{ 'signature-2.png' | asset_url }}" width="532" height="139" alt="" loading="lazy">
+              {% endif %}
+              <h2 id="champion-angler-title" class="champion-title">Champion Angler<br>Collection</h2>
+            </div>
+            <div class="champion-angler-mosaic-cards">
+              <div class="champion-cards-wrap">
+                <div class="champion-cards-grid" role="list" aria-label="Champion anglers">
+                  {% for block in section.blocks %}
+                    {% if block.type == 'team_member' %}
+                      <a class="champion-card" role="listitem" href="/pages/pro-staff" aria-label="View Pro Staff" {{ block.shopify_attributes }}>
+                        <div class="champion-card-photo">
+                          {% if block.settings.image != blank %}
+                            <img src="{{ block.settings.image | image_url: width: 600 }}" width="600" height="600" alt="{{ block.settings.name | escape }}" loading="lazy">
+                          {% else %}
+                            {% assign angler_handle = block.settings.name | handleize %}
+                            {% case angler_handle %}
+                              {% when 'jonathan-kelly' %}
+                                {% assign angler_default_image = 'champions/Jonathan-Kelly.jpg' %}
+                              {% when 'bryan-new' %}
+                                {% assign angler_default_image = 'champions/Bryan-New.jpg' %}
+                              {% when 'wes-logan' %}
+                                {% assign angler_default_image = 'champions/Wes-Logan.jpg' %}
+                              {% when 'brandon-cobb' %}
+                                {% assign angler_default_image = 'champions/Brandon-Cobb.jpg' %}
+                              {% when 'bill-lowen' %}
+                                {% assign angler_default_image = 'champions/Bill-Lowen.jpg' %}
+                              {% when 'randall-tharp' %}
+                                {% assign angler_default_image = 'champions/Randall-Thar.jpg' %}
+                              {% else %}
+                                {% assign angler_default_image = 'champions/Jonathan-Kelly.jpg' %}
+                            {% endcase %}
+                            <img src="{{ angler_default_image | asset_url }}" width="933" height="933" alt="{{ block.settings.name | escape }}" loading="lazy">
+                          {% endif %}
+                        </div>
+                        <p class="champion-card-name">{{ block.settings.name | default: 'Angler Name' }}</p>
+                      </a>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+            <div class="champion-angler-mosaic-extra">
+              <img
+                class="champion-angler-extra-img"
+                src="{{ 'extra-6.png' | asset_url }}"
+                alt=""
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Born to Perform Section -->
+  <section class="born-perform-section" aria-label="Born to perform">
+    <div class="perform-bg-image">
+      {% if section.settings.perform_bg != blank %}
+        <img src="{{ section.settings.perform_bg | image_url: width: 1920 }}" width="1920" height="1280" alt="">
+      {% else %}
+        <img src="{{ 'video-bg.jpg' | asset_url }}" width="6000" height="4000" alt="">
+      {% endif %}
+    </div>
+    <div class="perform-overlay-dark" aria-hidden="true"></div>
+    <div class="perform-inner">
+      <div class="perform-content-center">
+        {% if section.settings.perform_title_image != blank %}
+          <img class="perform-title-img" src="{{ section.settings.perform_title_image | image_url: width: 900 }}" width="900" height="212" alt="BORN TO PERFORM">
+        {% else %}
+          <img class="perform-title-img" src="{{ 'born-to-perform.png' | asset_url }}" width="1064" height="251" alt="BORN TO PERFORM">
+        {% endif %}
+      </div>
+      <div class="perform-video-frame">
+        <div class="perform-video-screen">
+          {% assign perform_mp4_url = section.settings.perform_mp4_url | strip %}
+          {% assign has_perform_video = false %}
+          {% if section.settings.perform_video != blank or perform_mp4_url != blank or section.settings.perform_external_video != blank %}
+            {% assign has_perform_video = true %}
+          {% endif %}
+
+          {% if section.settings.perform_video != blank %}
+            {{ section.settings.perform_video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, preload: 'metadata', image_size: '1200x', class: 'perform-video-media' }}
+          {% elsif perform_mp4_url != blank %}
+            <video
+              class="perform-video-media"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              {% if section.settings.perform_video_poster != blank %}poster="{{ section.settings.perform_video_poster | image_url: width: 1200 }}"{% endif %}
+            >
+              <source src="{{ perform_mp4_url | escape }}" type="video/mp4">
+            </video>
+          {% elsif section.settings.perform_external_video != blank %}
+            {{ section.settings.perform_external_video | external_video_tag: class: 'perform-video-media perform-video-embed', loading: 'lazy' }}
+          {% elsif section.settings.perform_video_poster != blank %}
+            <img src="{{ section.settings.perform_video_poster | image_url: width: 1200 }}" width="1200" height="800" alt="Bass boat on the water">
+          {% else %}
+            <img src="{{ 'video-bg.jpg' | asset_url }}" width="6000" height="4000" alt="Bass boat on the water">
+          {% endif %}
+          {% unless has_perform_video %}
+            <div class="perform-video-chrome" aria-hidden="true">
+              <span class="perform-time-left">00:00:08</span>
+              <div class="perform-progress-track">
+                <div class="perform-progress-fill"></div>
+                <span class="perform-scrub"></span>
+              </div>
+              <span class="perform-time-right">00:01:05</span>
+            </div>
+          {% endunless %}
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    function initArkTopToolbarDisclosures() {
+      if (!window.theme || !theme.Disclosure) return;
+
+      document.querySelectorAll('[data-ark-top-toolbar]').forEach(function(toolbar) {
+        toolbar.querySelectorAll('[data-disclosure-locale], [data-disclosure-currency]').forEach(function(disclosure) {
+          if (disclosure.dataset.arkDisclosureInitialized) return;
+
+          disclosure.dataset.arkDisclosureInitialized = 'true';
+          new theme.Disclosure(disclosure);
+        });
+      });
+    }
+
+    initArkTopToolbarDisclosures();
+    document.addEventListener('shopify:section:load', initArkTopToolbarDisclosures);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "ARK Homepage",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "ARK Logo"
+    },
+    {
+      "type": "header",
+      "content": "Hero Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Background Image"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "Gravity Series Casting Reel"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Hero Description",
+      "default": "The patented, adaptive magnetic braking system was developed for casting great distances and an effortless casting experience. A total of 60 settings (20 on each of the 3 dial positions) gives an angler the ability to fine tune the reel for the ultimate in adjustability. This covers everything from ultra finesse to heavy flipping and pitching presentations.(Apply with G2/G5/G7/G8/BFS)"
+    },
+    {
+      "type": "text",
+      "id": "hero_button_text",
+      "label": "Button Text",
+      "default": "ENTER STORE"
+    },
+    {
+      "type": "url",
+      "id": "hero_button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "New Arrivals Section"
+    },
+    {
+      "type": "text",
+      "id": "new_arrivals_title",
+      "label": "Section Title",
+      "default": "NEW ARRIVALS"
+    },
+    {
+      "type": "url",
+      "id": "new_arrivals_link",
+      "label": "View All Link"
+    },
+    {
+      "type": "collection",
+      "id": "new_arrivals_collection",
+      "label": "New arrivals collection"
+    },
+    {
+      "type": "header",
+      "content": "Categories Section"
+    },
+    {
+      "type": "text",
+      "id": "categories_title",
+      "label": "Section Title",
+      "default": "SHOP BY CATEGORY"
+    },
+    {
+      "type": "textarea",
+      "id": "categories_shared_subtitle",
+      "label": "Shared description (all category cards)",
+      "default": "WHERE SENSITIVITY MEETS STRENGTH. BUILT FOR EVERY CAST.\nSHOP RODS, REELS, AND MORE."
+    },
+    {
+      "type": "header",
+      "content": "Champions Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "champions_banner",
+      "label": "Champions Banner Image"
+    },
+    {
+      "type": "header",
+      "content": "Promotion Section"
+    },
+    {
+      "type": "text",
+      "id": "promotion_title",
+      "label": "Section Title",
+      "default": "TIME-LIMITED PROMOTION"
+    },
+    {
+      "type": "header",
+      "content": "Champion Angler Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "angler_hero_bg",
+      "label": "Left background image (main hero)"
+    },
+    {
+      "type": "image_picker",
+      "id": "angler_right_image",
+      "label": "Right background (optional; empty = full-width hero)"
+    },
+    {
+      "type": "image_picker",
+      "id": "angler_signature",
+      "label": "Signature Image"
+    },
+    {
+      "type": "header",
+      "content": "Born to Perform Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "perform_bg",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "perform_title_image",
+      "label": "Title Image (optional)"
+    },
+    {
+      "type": "video",
+      "id": "perform_video",
+      "label": "Born to Perform video (Shopify hosted)"
+    },
+    {
+      "type": "text",
+      "id": "perform_mp4_url",
+      "label": "Direct MP4 URL",
+      "info": "Paste a Shopify Files/CDN MP4 URL here if you want to replace the video by URL."
+    },
+    {
+      "type": "video_url",
+      "id": "perform_external_video",
+      "label": "YouTube or Vimeo video",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "perform_video_poster",
+      "label": "Video Poster Image / Placeholder"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Box",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "RODS"
+        },
+        {
+          "type": "textarea",
+          "id": "subtitle",
+          "label": "Category description (4 lines; use line breaks)",
+          "default": "Line one\nLine two\nLine three\nLine four"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category Link"
+        }
+      ]
+    },
+    {
+      "type": "promo_product",
+      "name": "Promotion Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product Title",
+          "default": "Product Name"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "129.99"
+        },
+        {
+          "type": "text",
+          "id": "old_price",
+          "label": "Old Price (optional)",
+          "default": "159.99"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_rating",
+          "label": "Show Star Rating",
+          "default": true
+        },
+        {
+          "type": "url",
+          "id": "product_url",
+          "label": "Product Link"
+        }
+      ]
+    },
+    {
+      "type": "team_member",
+      "name": "Team Member",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Pro Angler"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ARK Homepage",
+      "blocks": [
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "promo_product"
+        },
+        {
+          "type": "promo_product"
+        },
+        {
+          "type": "promo_product"
+        },
+        {
+          "type": "promo_product"
+        },
+        {
+          "type": "team_member",
+          "settings": {
+            "name": "Jonathan Kelly"
+          }
+        },
+        {
+          "type": "team_member",
+          "settings": {
+            "name": "Bryan New"
+          }
+        },
+        {
+          "type": "team_member",
+          "settings": {
+            "name": "Wes Logan"
+          }
+        },
+        {
+          "type": "team_member",
+          "settings": {
+            "name": "Brandon Cobb"
+          }
+        },
+        {
+          "type": "team_member",
+          "settings": {
+            "name": "Bill Lowen"
+          }
+        },
+        {
+          "type": "team_member",
+          "settings": {
+            "name": "Randall Tharp"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

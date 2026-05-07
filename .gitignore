@@ -1,0 +1,17 @@
+# Shopify CLI (local login / store info — do not publish)
+.shopify/
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.cursor/
+
+# Local ZIP exports (regenerate with shopify theme package or your script)
+shopify-theme-upload-*.zip
+Impulse-*.zip

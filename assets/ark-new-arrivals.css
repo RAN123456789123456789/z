@@ -1,0 +1,155 @@
+/**
+ * NEW ARRIVALS — 独立模块（.ark-new-arrivals）
+ * 布局不变：52rem 内一行均分、无横滑；商品图在固定方格内按 --na-img-zoom（默认 1.5）放大裁切，不占更多版面
+ */
+.ark-new-arrivals {
+  --na-scale: 1.5;
+  --na-width: calc(52rem * var(--na-scale));
+  --na-gap: calc(6px * var(--na-scale));
+  --na-img-zoom: 1;
+  --na-visible-cards: 4.3333;
+  padding-inline: clamp(20px, 4vw, 52px);
+  box-sizing: border-box;
+}
+
+.ark-new-arrivals .new-arrivals-section {
+  padding: calc(20px * var(--na-scale)) 0 calc(12px * var(--na-scale));
+  background: var(--color-white, #fff);
+}
+
+.ark-new-arrivals .new-arrivals-section > .container {
+  max-width: min(100%, var(--na-width));
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+.ark-new-arrivals .new-arrivals-section .section-header-row {
+  display: block;
+  margin-bottom: calc(20px * var(--na-scale));
+}
+
+.ark-new-arrivals .new-arrivals-section .view-all-link {
+  display: none;
+}
+
+.ark-new-arrivals .new-arrivals-section .section-main-title {
+  font-size: calc(20px * var(--na-scale));
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.ark-new-arrivals .new-arrivals-row-scroll {
+  width: 100%;
+  max-width: min(100%, var(--na-width));
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  padding: 0 0 calc(10px * var(--na-scale));
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+
+.ark-new-arrivals .new-arrivals-row-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.ark-new-arrivals .new-arrivals-section .products-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--na-gap);
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.ark-new-arrivals .new-arrivals-section .product-item {
+  position: relative;
+  flex: 0 0 calc((100% - (var(--na-gap) * 4)) / var(--na-visible-cards));
+  min-width: 0;
+  width: calc((100% - (var(--na-gap) * 4)) / var(--na-visible-cards));
+  max-width: none;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.ark-new-arrivals .new-arrivals-section .product-item a {
+  display: block;
+}
+
+.ark-new-arrivals .new-arrivals-section .product-image-box {
+  position: relative;
+  aspect-ratio: 1;
+  background: #fff;
+  overflow: hidden;
+  margin-bottom: 0;
+  border-bottom: calc(2px * var(--na-scale)) solid var(--color-red, #c41e3a);
+}
+
+/* 格内放大：不改格子大小，四边裁切 */
+.ark-new-arrivals .new-arrivals-section .product-image-box img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  transform: scale(var(--na-img-zoom));
+  transform-origin: center center;
+  transition: transform 0.5s;
+}
+
+.ark-new-arrivals .new-arrivals-section .product-item:hover .product-image-box img {
+  transform: scale(var(--na-img-zoom));
+}
+
+.ark-new-arrivals .new-arrivals-section .product-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ark-new-arrivals .new-arrivals-section .product-info {
+  display: none;
+}
+
+.ark-new-arrivals .new-arrivals-section .product-item-name {
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-black, #000);
+  letter-spacing: 0.5px;
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.ark-new-arrivals .new-arrivals-section .product-item-price {
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-red, #c41e3a);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .ark-new-arrivals {
+    --na-scale: 1;
+    --na-visible-cards: 2.3333;
+    padding-inline: clamp(16px, 5vw, 28px);
+  }
+
+  .ark-new-arrivals .new-arrivals-section .product-item {
+    flex-basis: calc((100% - (var(--na-gap) * 2)) / var(--na-visible-cards));
+    width: calc((100% - (var(--na-gap) * 2)) / var(--na-visible-cards));
+  }
+}

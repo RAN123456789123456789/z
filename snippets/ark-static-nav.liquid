@@ -1,0 +1,201 @@
+{%- liquid
+  assign nav_variant = variant | default: 'reference'
+-%}
+
+{%- if nav_variant == 'homepage' -%}
+  <nav class="main-nav main-nav--ark-menu" aria-label="Primary">
+    <details class="ark-nav-item ark-nav-item--mega">
+      <summary class="ark-nav-link">PRODUCTS <span class="ark-nav-chevron" aria-hidden="true"></span></summary>
+      <div class="ark-nav-dropdown ark-nav-dropdown--mega">
+        <div class="ark-nav-mega-grid">
+          <div class="ark-nav-column">
+            <h3>REELS</h3>
+            <a href="/collections/gravity-series-casting-reel">Gravity Series Casting Reel</a>
+            <a href="/collections/reels">Gravity Series Spinning Reel</a>
+          </div>
+          <div class="ark-nav-column">
+            <h3>RODS</h3>
+            <a href="/collections/sniper-ii-series">Sniper II Series</a>
+            <a href="/collections/commander-series">Commander Series</a>
+            <a href="/products/gravity-bfs-series">Gravity Bass Finesse Series</a>
+            <a href="/collections/wes-logan-series-rod">Wes Logan Series</a>
+            <a href="/collections/cobb-series">Cobb Series Gen II</a>
+            <a href="/collections/reinforcer-series">Reinforcer Series</a>
+            <a href="/collections/invoker-limited-series">Invoker Limited Series</a>
+            <a href="/collections/essence-series">Essence Series</a>
+            <a href="/collections/invoker-tour">Invoker Series</a>
+            <a href="/collections/tharp-series">Tharp Series</a>
+            <a href="/collections/genesis-series">Genesis Series</a>
+            <a href="/collections/lancer-tour">Lancer Series</a>
+            <a href="/collections/catalyzer-series">Catalyzer Series</a>
+            <a href="/products/core-series-ice-rod">Core Series Ice Rod</a>
+            <a href="/products/catalyzer-series-ice-rod">Catalyzer Ice Rod</a>
+          </div>
+          <div class="ark-nav-column">
+            <h3>BAITS/TACKLE</h3>
+            <a href="/collections/z-series-baits">Z-Series Baits</a>
+            <a href="/collections/hardbait">Hard Baits</a>
+            <a href="/collections/soft-baits">Soft Baits</a>
+            <a href="/collections/jigs">Jigs</a>
+            <a href="/collections/ark-tungsten">Tungsten Weights</a>
+          </div>
+          <div class="ark-nav-column">
+            <h3>APPAREL</h3>
+            <a href="/products/copy-of-team-ark-uv-performance-hoodie">TEAM ARK UV Performance Hoodie</a>
+            <a href="/products/ark-icon-cotton-long-sleeve-shirt">ARK Cotton Long Sleeve Shirt</a>
+            <a href="/products/team-ark-uv-polygiene-hoodie">Antiviral UV Hoodie</a>
+            <a href="/products/team-ark-uv-performance-hoodie">UV Performance Hoodie</a>
+            <a href="/products/team-ark-fleece-jacket">Team ARK Fleece Jacket</a>
+            <a href="/products/team-ark-hoodie-2">Team ARK Hoodie</a>
+            <a href="/products/ark-hoodie">ARK Hoodie</a>
+            <a href="/products/team-ark-snapback-hat">Team ARK Snapback Hat</a>
+            <a href="/products/badger-snapback-hat">Youth Snapback Hat</a>
+            <a href="/products/ark-rods-uv-face-shield">UV Face Shield</a>
+          </div>
+          <div class="ark-nav-column">
+            <h3>ACCESSORIES</h3>
+            <a href="/products/ark-rod-sleeves">Rod Sleeve</a>
+            <a href="/products/ark-weight-stop-2">ARK Weight Stop</a>
+            <a href="/products/tr-90-frames-ark-eyewear">TR-90 Frames Sunglasses</a>
+            <a href="/products/float-frames-ark-eyewear">FLOAT Frames Sunglasses</a>
+            <a href="/products/pc-frames-ark-eyewear">PC Frames Sunglasses</a>
+          </div>
+        </div>
+      </div>
+    </details>
+    <a href="/collections/new-arrivals" class="ark-nav-link">NEW</a>
+    <details class="ark-nav-item">
+      <summary class="ark-nav-link">DISCOVER <span class="ark-nav-chevron" aria-hidden="true"></span></summary>
+      <div class="ark-nav-dropdown ark-nav-dropdown--simple">
+        <a href="/pages/about">About ARK</a>
+        <a href="/blogs/stories">Stories</a>
+        <a href="/pages/ark-tv-2">ARK TV</a>
+        <a href="/pages/how-to-tips-vid">How-To Tips</a>
+        <a href="/pages/ark-tv-series-show">Series Show</a>
+        <a href="/pages/collabs">Collabs</a>
+      </div>
+    </details>
+    <a href="/pages/pro-staff" class="ark-nav-link">PRO STAFF</a>
+    <details class="ark-nav-item">
+      <summary class="ark-nav-link">SERVICE <span class="ark-nav-chevron" aria-hidden="true"></span></summary>
+      <div class="ark-nav-dropdown ark-nav-dropdown--simple">
+        <a href="/pages/service">Service</a>
+        <a href="/pages/warranty">Warranty</a>
+        <a href="/pages/rod-warranty">Rod Warranty</a>
+        <a href="/pages/reel-warranty">Reel Warranty</a>
+        <a href="/pages/dealer-registration">Dealer Registration</a>
+        <a href="/pages/dealer">Dealer List</a>
+        <a href="/pages/discount-program">Discount Program</a>
+        <a href="/pages/service">Catalogs &amp; Brand Assets</a>
+        <a href="/pages/collab">Affiliate Program</a>
+        <a href="/pages/contact">Contact Us</a>
+      </div>
+    </details>
+    <a href="/collections/sale" class="ark-nav-link">SALE</a>
+  </nav>
+{%- else -%}
+  <nav class="ark-reference-header__nav" aria-label="Primary">
+    <ul class="ark-reference-header__menu">
+      <li class="ark-reference-header__menu-item ark-reference-header__menu-item--mega">
+        <details>
+          <summary class="ark-reference-header__nav-summary">PRODUCTS <span class="ark-reference-header__chevron" aria-hidden="true"></span></summary>
+          <div class="ark-reference-header__dropdown ark-reference-header__dropdown--mega">
+            <div class="ark-reference-header__dropdown-grid">
+              <div>
+                <h3 class="ark-reference-header__dropdown-title">REELS</h3>
+                <a href="/collections/gravity-series-casting-reel">Gravity Series Casting Reel</a>
+                <a href="/collections/reels">Gravity Series Spinning Reel</a>
+              </div>
+              <div>
+                <h3 class="ark-reference-header__dropdown-title">RODS</h3>
+                <a href="/collections/sniper-ii-series">Sniper II Series</a>
+                <a href="/collections/commander-series">Commander Series</a>
+                <a href="/products/gravity-bfs-series">Gravity Bass Finesse Series</a>
+                <a href="/collections/wes-logan-series-rod">Wes Logan Series</a>
+                <a href="/collections/cobb-series">Cobb Series Gen II</a>
+                <a href="/collections/reinforcer-series">Reinforcer Series</a>
+                <a href="/collections/invoker-limited-series">Invoker Limited Series</a>
+                <a href="/collections/essence-series">Essence Series</a>
+                <a href="/collections/invoker-tour">Invoker Series</a>
+                <a href="/collections/tharp-series">Tharp Series</a>
+                <a href="/collections/genesis-series">Genesis Series</a>
+                <a href="/collections/lancer-tour">Lancer Series</a>
+                <a href="/collections/catalyzer-series">Catalyzer Series</a>
+                <a href="/products/core-series-ice-rod">Core Series Ice Rod</a>
+                <a href="/products/catalyzer-series-ice-rod">Catalyzer Ice Rod</a>
+              </div>
+              <div>
+                <h3 class="ark-reference-header__dropdown-title">BAITS/TACKLE</h3>
+                <a href="/collections/z-series-baits">Z-Series Baits</a>
+                <a href="/collections/hardbait">Hard Baits</a>
+                <a href="/collections/soft-baits">Soft Baits</a>
+                <a href="/collections/jigs">Jigs</a>
+                <a href="/collections/ark-tungsten">Tungsten Weights</a>
+              </div>
+              <div>
+                <h3 class="ark-reference-header__dropdown-title">APPAREL</h3>
+                <a href="/products/copy-of-team-ark-uv-performance-hoodie">TEAM ARK UV Performance Hoodie</a>
+                <a href="/products/ark-icon-cotton-long-sleeve-shirt">ARK Cotton Long Sleeve Shirt</a>
+                <a href="/products/team-ark-uv-polygiene-hoodie">Antiviral UV Hoodie</a>
+                <a href="/products/team-ark-uv-performance-hoodie">UV Performance Hoodie</a>
+                <a href="/products/team-ark-fleece-jacket">Team ARK Fleece Jacket</a>
+                <a href="/products/team-ark-hoodie-2">Team ARK Hoodie</a>
+                <a href="/products/ark-hoodie">ARK Hoodie</a>
+                <a href="/products/team-ark-snapback-hat">Team ARK Snapback Hat</a>
+                <a href="/products/badger-snapback-hat">Youth Snapback Hat</a>
+                <a href="/products/ark-rods-uv-face-shield">UV Face Shield</a>
+              </div>
+              <div>
+                <h3 class="ark-reference-header__dropdown-title">ACCESSORIES</h3>
+                <a href="/products/ark-rod-sleeves">Rod Sleeve</a>
+                <a href="/products/ark-weight-stop-2">ARK Weight Stop</a>
+                <a href="/products/tr-90-frames-ark-eyewear">TR-90 Frames Sunglasses</a>
+                <a href="/products/float-frames-ark-eyewear">FLOAT Frames Sunglasses</a>
+                <a href="/products/pc-frames-ark-eyewear">PC Frames Sunglasses</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </li>
+      <li class="ark-reference-header__menu-item">
+        <a href="/collections/new-arrivals" class="ark-reference-header__nav-link">NEW</a>
+      </li>
+      <li class="ark-reference-header__menu-item">
+        <details>
+          <summary class="ark-reference-header__nav-summary">DISCOVER <span class="ark-reference-header__chevron" aria-hidden="true"></span></summary>
+          <div class="ark-reference-header__dropdown">
+            <a href="/pages/about">About ARK</a>
+            <a href="/blogs/stories">Stories</a>
+            <a href="/pages/ark-tv-2">ARK TV</a>
+            <a href="/pages/how-to-tips-vid">How-To Tips</a>
+            <a href="/pages/ark-tv-series-show">Series Show</a>
+            <a href="/pages/collabs">Collabs</a>
+          </div>
+        </details>
+      </li>
+      <li class="ark-reference-header__menu-item">
+        <a href="/pages/pro-staff" class="ark-reference-header__nav-link">PRO STAFF</a>
+      </li>
+      <li class="ark-reference-header__menu-item">
+        <details>
+          <summary class="ark-reference-header__nav-summary">SERVICE <span class="ark-reference-header__chevron" aria-hidden="true"></span></summary>
+          <div class="ark-reference-header__dropdown">
+            <a href="/pages/service">Service</a>
+            <a href="/pages/warranty">Warranty</a>
+            <a href="/pages/rod-warranty">Rod Warranty</a>
+            <a href="/pages/reel-warranty">Reel Warranty</a>
+            <a href="/pages/dealer-registration">Dealer Registration</a>
+            <a href="/pages/dealer">Dealer List</a>
+            <a href="/pages/discount-program">Discount Program</a>
+            <a href="/pages/service">Catalogs &amp; Brand Assets</a>
+            <a href="/pages/collab">Affiliate Program</a>
+            <a href="/pages/contact">Contact Us</a>
+          </div>
+        </details>
+      </li>
+      <li class="ark-reference-header__menu-item">
+        <a href="/collections/sale" class="ark-reference-header__nav-link">SALE</a>
+      </li>
+    </ul>
+  </nav>
+{%- endif -%}

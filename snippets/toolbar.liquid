@@ -1,0 +1,18 @@
+{%- liquid
+  assign toolbar_social = false
+  assign toolbar_locale_selector = false
+  assign toolbar_currency_selector = false
+
+  if section != blank
+    assign toolbar_social = section.settings.toolbar_social
+    assign toolbar_locale_selector = section.settings.show_locale_selector
+    assign toolbar_currency_selector = section.settings.show_currency_selector
+  endif
+-%}
+
+{%- render 'ark-top-toolbar',
+  location: 'toolbar',
+  show_social: toolbar_social,
+  show_locale_selector: toolbar_locale_selector,
+  show_currency_selector: toolbar_currency_selector
+-%}

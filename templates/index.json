@@ -1,0 +1,165 @@
+{
+  "sections": {
+    "ark_homepage": {
+      "type": "ark-homepage",
+      "settings": {
+        "hero_title": "Gravity Series Casting Reel",
+        "hero_description": "The patented, adaptive magnetic braking system was developed for casting great distances and an effortless casting experience. A total of 60 settings (20 on each of the 3 dial positions) gives an angler the ability to fine tune the reel for the ultimate in adjustability. This covers everything from ultra finesse to heavy flipping and pitching presentations.(Apply with G2/G5/G7/G8/BFS)",
+        "hero_button_text": "ENTER STORE",
+        "hero_button_link": "/collections/all",
+        "new_arrivals_title": "NEW ARRIVALS",
+        "new_arrivals_link": "/collections/all",
+        "categories_title": "SHOP BY CATEGORY",
+        "categories_shared_subtitle": "WHERE SENSITIVITY MEETS STRENGTH. BUILT FOR EVERY CAST.\nSHOP RODS, REELS, AND MORE.",
+        "promotion_title": "TIME-LIMITED PROMOTION",
+        "promotion_link": "/collections/sale"
+      },
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "title": "RODS",
+            "subtitle": "SENSITIVITY AND STRENGTH—BUILT BASS-FOCUSED.\nTUNED FOR FINESSE, COVER, AND LONG BOMBS.\nTURN BITE INTO CULL, CAST BY CAST.\nRODS FOR THE WINDOWS THAT WIN.",
+            "link": "/collections/Rods"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "title": "CASTING REEL",
+            "subtitle": "SMOOTH, PRECISE, BUILT FOR LONG BOMBS & FLIPS.\nBRAKING AND GEARS FOR COVER OR OPEN LAKE.\nPOWER ON DEMAND, CONTROL IN TIGHT WINDOWS.\nFROM FIRST LIGHT TO CULL, CAST WITH CONFIDENCE.",
+            "link": "/collections/casting"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "title": "SPINNING REEL",
+            "subtitle": "ELEGANT, BALANCED—FINESSE TO LONG FIGHTS.\nRETRIEVE AND DRAG FOR LIGHT LINE, WIND, OR SCHOOLS.\nDISTANCE OR DELICATE—YOU CHOOSE THE TOUCH.\nA SPINNER THAT KEEPS YOU IN THE TURN ALL DAY.",
+            "link": "/collections/spinning"
+          }
+        },
+        "promo_1": {
+          "type": "promo_product",
+          "settings": {
+            "title": "Gravity 8 Reel",
+            "product": "gravity-8-reel",
+            "price": "129.99",
+            "old_price": "159.99",
+            "show_rating": true,
+            "product_url": "/products/gravity-8-reel"
+          }
+        },
+        "promo_2": {
+          "type": "promo_product",
+          "settings": {
+            "title": "J110/98SP-Suspending JerkBait",
+            "product": "j110-jerkbait",
+            "price": "9.99",
+            "old_price": "12.99",
+            "show_rating": true,
+            "product_url": "/products/j110-jerkbait"
+          }
+        },
+        "promo_3": {
+          "type": "promo_product",
+          "settings": {
+            "title": "Cobb Series Gen II Casting Rod",
+            "product": "cobb-series-rod",
+            "price": "99.99",
+            "old_price": "129.99",
+            "show_rating": true,
+            "product_url": "/products/cobb-series-rod"
+          }
+        },
+        "promo_4": {
+          "type": "promo_product",
+          "settings": {
+            "title": "ARK Elite Casting Reel",
+            "product": "ark-elite-reel",
+            "price": "159.99",
+            "old_price": "199.99",
+            "show_rating": true,
+            "product_url": "/products/ark-elite-reel"
+          }
+        },
+        "promo_5": {
+          "type": "promo_product",
+          "settings": {
+            "title": "ARK Braided Line 150m",
+            "product": "braided-line",
+            "price": "24.99",
+            "old_price": "29.99",
+            "show_rating": true,
+            "product_url": "/products/braided-line"
+          }
+        },
+        "promo_6": {
+          "type": "promo_product",
+          "settings": {
+            "title": "Premium Reel Case",
+            "product": "reel-case",
+            "price": "27.99",
+            "old_price": "34.99",
+            "show_rating": true,
+            "product_url": "/products/reel-case"
+          }
+        },
+        "team_1": {
+          "type": "team_member",
+          "settings": {
+            "name": "Jonathan Kelly"
+          }
+        },
+        "team_2": {
+          "type": "team_member",
+          "settings": {
+            "name": "Bryan New"
+          }
+        },
+        "team_3": {
+          "type": "team_member",
+          "settings": {
+            "name": "Wes Logan"
+          }
+        },
+        "team_4": {
+          "type": "team_member",
+          "settings": {
+            "name": "Brandon Cobb"
+          }
+        },
+        "team_5": {
+          "type": "team_member",
+          "settings": {
+            "name": "Bill Lowen"
+          }
+        },
+        "team_6": {
+          "type": "team_member",
+          "settings": {
+            "name": "Randall Tharp"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3",
+        "promo_1",
+        "promo_2",
+        "promo_3",
+        "promo_4",
+        "promo_5",
+        "promo_6",
+        "team_1",
+        "team_2",
+        "team_3",
+        "team_4",
+        "team_5",
+        "team_6"
+      ]
+    }
+  },
+  "order": ["ark_homepage"]
+}
